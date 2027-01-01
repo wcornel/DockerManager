@@ -720,6 +720,11 @@ public partial class DockerService : IDockerService, IDisposable
                     {
                         Directory.CreateDirectory(parent);
                     }
+
+                    // Pre-create file bind-mounts so Docker does not turn them into empty directories
+                    string ext = Path.GetExtension(fullHostPath);
+                    string initialContent = string.Equals(ext, ".json", StringComparison.OrdinalIgnoreCase) ? "{}" : string.Empty;
+                    File.WriteAllText(fullHostPath, initialContent);
                 }
                 else
                 {
